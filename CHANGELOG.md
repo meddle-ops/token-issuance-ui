@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.57] - 2026-12-17
+
+### Added
+- The result of a deploy can be taken with you (FU-0186): "Download deployment result (JSON)" saves the package, coin type, capabilities, publish transaction and fee as a documented, versioned file (`meddleware.token-deployment/1`, published at meddleware.dev/schemas). Public chain data only; built when pressed, nothing stored or sent. An e2e downloads and reads it.
+
 ## [0.0.56] - 2026-12-10
 
 - Moves to the republished testnet packages and relay gate (`@meddleware/access-gate-client` 0.0.17, `@meddleware/walrus-storage-kit` 0.1.46, FU-0244; `VITE_ACCESS_GATE_ID_TESTNET` names the new gate), `@meddleware/frontend-config` 0.0.21 with the documentation lint on, and Playwright 1.66 (FU-0152); the CI font step no longer needs python3.

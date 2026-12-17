@@ -2,9 +2,11 @@
 // A deployed coin: where it lives, what the wallet holds, and the full source package (a download, or pushed to the user's own GitHub).
 // Vue, the shared UI components, the helpers, the package generator and this app's own modules.
 import { ref } from 'vue'
-import { CopyableAddress, ExplorerLink, UiButton, UiCard, UiNotice, UiStatGrid, UiStatRow } from '@meddleware/ui'
+import { CopyableAddress, ExplorerLink, UiButton, UiCard, UiExportButton, UiNotice, UiStatGrid, UiStatRow } from '@meddleware/ui'
 import { errorMessage, suiExplorerUrl, triggerDownload } from '@meddleware/web-utils'
 import { generatePackageZip } from '@meddleware/token-issuance-client/package'
+// The documented format of the result (the library owns it, so every tool that reads a deployment reads this one file).
+import { deploymentToJson } from '@meddleware/token-issuance-client'
 import type { PublishResult, TokenConfig } from '@meddleware/token-issuance-client'
 import { explorerNetworkOf } from '../config.js'
 import { getLicenseText } from '../lib/licenses.js'
@@ -75,6 +77,14 @@ async function downloadPackage(): Promise<void> {
     <!-- Download the source package, or deploy another coin. -->
     <p class="actions">
       <UiButton variant="primary" :busy="downloading" @click="downloadPackage">Download source package (.zip)</UiButton>
+      <!-- What was published, in a documented file another tool can read (FU-0186): public chain data only, built when pressed, nothing stored or sent. -->
+      <UiExportButton
+        label="Download deployment result (JSON)"
+        :filename="`${config.packageName}-deployment.json`"
+        mime="application/json"
+        format="json"
+        :build="() => deploymentToJson(result, new Date())"
+      />
       <UiButton variant="ghost" @click="$emit('restart')">Deploy another</UiButton>
     </p>
     <UiNotice v-if="downloadError" type="error" :message="downloadError" />

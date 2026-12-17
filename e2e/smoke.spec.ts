@@ -1,6 +1,7 @@
 // Mocked-RPC UI e2e against the `e2e` build (`npm run build:e2e`): src/e2e.ts registers the "Test Wallet" mock wallet and a stub Sui
 // client whose publish succeeds with a fixed `mytoken::MYTOKEN` coin type. Real confirmation, downloads and on-chain checks live in the
 // real-chain harness (scripts/e2e-deploy.mjs).
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { connectMockWallet } from '@meddleware/frontend-config/wallet'
 import { E2E_PACKAGE_ID } from '../src/e2e-data.js'
@@ -80,6 +81,17 @@ test('walks the wizard to a (mocked) successful deploy', async ({ page }) => {
   await expect(page.getByText(/::mytoken::MYTOKEN/).first()).toBeVisible()
   await expect(page.getByText(E2E_PACKAGE_ID.slice(0, 12)).first()).toBeVisible()
   await expect(page.getByRole('button', { name: /Download source package/ })).toBeEnabled()
+})
+
+// The result leaves as a documented file (FU-0186): the same package, coin type and publish transaction the page shows.
+test('the deployment result downloads as a documented JSON file', async ({ page }) => {
+  await done(page)
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download deployment result (JSON)' }).click()])
+  expect(download.suggestedFilename()).toBe('my_token-deployment.json')
+  const doc = JSON.parse(readFileSync((await download.path()) ?? '', 'utf8')) as { schema: string; packageId: string; coinType: string }
+  expect(doc.schema).toBe('meddleware.token-deployment/1')
+  expect(doc.packageId).toBe(E2E_PACKAGE_ID)
+  expect(doc.coinType).toMatch(/::mytoken::MYTOKEN$/)
 })
 
 test('Deploy another starts again from the first step, keeping what was entered', async ({ page }) => {
