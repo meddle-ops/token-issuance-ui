@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.0.59] - 2026-12-18
+
+### Changed
+
+- A failed icon upload through the gated relay reads as a plain sentence and a next step (`uploadFailureMessage` from walrus-storage-client 0.0.39; the kit's widget 0.1.47 does the same); any other error keeps its own message. `tests/relayRefusalWording.test.ts` holds the wiring (FU-0280).
+
 ## [0.0.58] - 2026-12-17
 
 ### Changed

@@ -15,7 +15,7 @@ import {
 } from '@meddleware/ui'
 import { createGeneration, errorMessage, formatBytes } from '@meddleware/web-utils'
 import { AccessGateCta, PUBLIC_WALRUS_RELAY_HOSTS, useAccessGate, useGatedUpload, useWalrusRelay } from '@meddleware/walrus-storage-kit'
-import { getUploadRetry, runBlobUpload } from '@meddleware/walrus-storage-client/flow'
+import { getUploadRetry, runBlobUpload, uploadFailureMessage } from '@meddleware/walrus-storage-client/flow'
 import walrusWasmUrl from '@mysten/walrus-wasm/web/walrus_wasm_bg.wasm?url'
 import type { TokenNetwork as Network } from '@meddleware/token-issuance-client'
 import { buildDeployExecutor } from '../lib/deployExecutor.js'
@@ -171,7 +171,7 @@ async function retryOnRegistration(): Promise<void> {
   try {
     done((await retry()).url)
   } catch (e) {
-    uploadError.value = errorMessage(e)
+    uploadError.value = uploadFailureMessage(e, errorMessage)
     retryUpload.value = getUploadRetry<{ url: string }>(e)
   } finally {
     retrying.value = false
@@ -229,7 +229,7 @@ async function upload(): Promise<void> {
     })
     done(result.url)
   } catch (e) {
-    uploadError.value = errorMessage(e)
+    uploadError.value = uploadFailureMessage(e, errorMessage)
     retryUpload.value = getUploadRetry<{ url: string }>(e)
     status.value = ''
   } finally {
