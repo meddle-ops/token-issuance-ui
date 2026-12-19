@@ -1,14 +1,14 @@
 # @meddleware/token-issuance-ui
 
 A browser front-end that lets anyone deploy their own Sui coin — a client-side
-equivalent of [`token-issuance-template-sui`](https://github.com/meddleware-org/token-issuance-template-sui)'s CLI. **Everything runs in the
+equivalent of [`token-issuance-template-sui`](https://github.com/meddleware-hq/token-issuance-template-sui)'s CLI. **Everything runs in the
 browser**: the user's wallet signs and pays gas, and nothing is compiled or
 signed on a server. The user also gets the full, verifiable Move source package,
 and can optionally push it to a new GitHub repo in their own account.
 
 ## How it works
 
-The token logic is [`@meddleware/token-issuance-client`](https://github.com/meddleware-org/token-issuance-client);
+The token logic is [`@meddleware/token-issuance-client`](https://github.com/meddleware-hq/token-issuance-client);
 this app is its UI.
 
 1. The client ships one pre-compiled `sui_token_template` module (generated from the pinned

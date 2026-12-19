@@ -5,7 +5,7 @@
   "license": "0BSD",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meddleware-org/token-issuance-ui.git"
+    "url": "git+https://github.com/meddleware-hq/token-issuance-ui.git"
   },
   "exports": {
     ".": {

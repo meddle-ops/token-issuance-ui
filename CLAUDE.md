@@ -60,7 +60,7 @@ explicit "push to GitHub" with their own token. `tests/third-party.test.ts` hold
 
 ## Architecture (the money/parity paths matter most)
 
-The token logic lives in [`@meddleware/token-issuance-client`](https://github.com/meddleware-org/token-issuance-client)
+The token logic lives in [`@meddleware/token-issuance-client`](https://github.com/meddleware-hq/token-issuance-client)
 (workspace B7); this app keeps the UI, the wallet wiring and the form messages.
 
 | Layer | Where |
