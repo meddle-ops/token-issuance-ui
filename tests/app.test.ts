@@ -22,6 +22,14 @@ describe('the standalone shell', () => {
     expect(links).toContain('https://meddleware.dev/sui/onchain/token-issuance/overview')
   })
 
+  // The footer says which version of the app the person is using and on which network; there is no on-chain package to show.
+  it('shows the app version and the network in the footer, and no on-chain package', () => {
+    const text = mount(App).get('footer').text()
+    expect(text).toMatch(/Version\s*\S+/)
+    expect(text).toContain('Network')
+    expect(text).not.toContain('On-chain')
+  })
+
   // Shows the company mark beside the tool name in the header, as decoration.
   it('shows the company mark beside the tool name in the header, as decoration', () => {
     const mark = mount(App).find('header svg.mw-brand-mark')

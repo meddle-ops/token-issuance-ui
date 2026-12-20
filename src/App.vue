@@ -4,7 +4,7 @@
 // dashboard, which supplies its own shell). There is no shared network selector component yet, so the select is local.
 // Vue, the shared tool shell and parts, the explorer link helper, the wallet modal and network state, and this app's own modules.
 import { computed } from 'vue'
-import { AppToolShell, CopyableAddress, ExplorerLink, UiButton, UiSelect } from '@meddleware/ui'
+import { AppToolShell, CopyableAddress, ExplorerLink, UiButton, UiSelect, UiVersionBadge } from '@meddleware/ui'
 import { suiExplorerUrl } from '@meddleware/web-utils'
 import { WalletModal, useNetwork, type MwNetwork } from '@meddleware/wallet-adapter'
 import { SELECTABLE_NETWORKS } from './config.js'
@@ -15,6 +15,9 @@ const DOCS_URL = import.meta.env.VITE_DOCS_URL || undefined
 // The developer site documents the coin template under /sui/onchain, not under a tool page of its own.
 const DEV_URL = import.meta.env.VITE_DEV_URL || 'https://meddleware.dev/sui/onchain/token-issuance/overview'
 
+// The app's own version, baked into the build from package.json (`dev` when the app runs unbuilt). This tool has no on-chain package of its own (it publishes the
+// person's), so the footer shows the version and the network only.
+const APP_VERSION: string = import.meta.env.VITE_APP_VERSION || 'dev'
 // The shared wallet and network state.
 const { account, disconnect } = useWallet()
 // The shared network state.
@@ -52,6 +55,11 @@ const networkModel = computed({
 
     <!-- The tool itself; the dashboard embeds the same view. -->
     <TokenIssuanceView />
+
+    <!-- The footer says which version of the app the person is using, and on which network. -->
+    <template #footer-note>
+      <UiVersionBadge :app-version="APP_VERSION" :network="network" />
+    </template>
 
     <!-- The disclaimer: client-side deployment, no custody, no endorsement of any token made with the tool. -->
     <!-- The disclaimer under the tool. -->
