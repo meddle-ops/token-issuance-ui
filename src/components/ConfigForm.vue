@@ -132,7 +132,7 @@ function onBlur(key: string): void {
           <span class="note"> (optional)</span>
           <UiFieldHint field-id="token-description">
             A short blurb stored in the coin metadata and shown in some wallets and explorers. The MetadataCap holder can change it later
-            unless the metadata is frozen. Leave blank if you don't need one.
+            unless the metadata is frozen. It starts as a placeholder: replace it with your own, or clear it.
           </UiFieldHint>
         </template>
       </UiTextField>

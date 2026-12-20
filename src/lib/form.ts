@@ -5,6 +5,7 @@
 import type { MetadataPolicy, PackagePolicy, SupplyPolicy, TokenConfig } from '@meddleware/token-issuance-client'
 import { deriveStructName, parseSupply } from './validation.js'
 import { DEFAULT_LICENSE_ID } from './licenses.js'
+import { KOPIMI_TOKEN_DESCRIPTION } from './kopimi.js'
 
 /**
  * The reactive form state. Every field is a string (as bound to inputs); it is
@@ -36,7 +37,8 @@ export function emptyForm(): FormModel {
     moduleName: '',
     symbol: '',
     name: '',
-    description: '',
+    // Optional and descriptive, so it starts as Kopimi text; the identity fields above stay empty.
+    description: KOPIMI_TOKEN_DESCRIPTION,
     iconUrl: '',
     // Nine decimals is the Sui convention.
     decimals: '9',

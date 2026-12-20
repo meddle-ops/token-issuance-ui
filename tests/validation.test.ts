@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { hasAllowedIconScheme, TOKEN_LIMITS } from '@meddleware/token-issuance-client'
 import { validateForm, deriveStructName, isValid } from '../src/lib/validation.js'
+import { emptyForm } from '../src/lib/form.js'
 
 const MAX_IDENT_LEN = TOKEN_LIMITS.identifier
 
@@ -106,5 +107,26 @@ describe('iconUrl scheme allowlist', () => {
     expect(validateForm({ ...good, iconUrl: 'data:image/png;base64,AAAA' }).iconUrl).toBeTruthy()
     expect(validateForm({ ...good, iconUrl: 'http://x.io/a.png' }).iconUrl).toBeTruthy()
     expect(hasAllowedIconScheme('javascript:alert(1)')).toBe(false)
+  })
+})
+
+// A new form starts with Kopimi text in the optional description only; the identity fields stay empty and required.
+describe('placeholder text (Kopimi)', () => {
+  // The description starts as the Kopimi token text, within the limit, and identity fields are empty.
+  it('starts the description as Kopimi text and leaves the identity fields empty', () => {
+    const f = emptyForm()
+    expect(f.description).toBe('Kopimi Token: a request that this token be copied, shared, remixed and enjoyed by all. Not a licence.')
+    expect(f.description.length).toBeLessThanOrEqual(256)
+    expect([f.name, f.symbol, f.packageName, f.moduleName, f.iconUrl]).toEqual(['', '', '', '', ''])
+  })
+
+  // The blank identity fields still fail validation, so no token can be made from the placeholders alone.
+  it('still refuses a form with only the placeholders', () => {
+    const errors = validateForm(emptyForm())
+    expect(errors.name).toBeDefined()
+    expect(errors.symbol).toBeDefined()
+    expect(errors.packageName).toBeDefined()
+    expect(errors.moduleName).toBeDefined()
+    expect(errors.description).toBeUndefined()
   })
 })
