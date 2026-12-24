@@ -113,7 +113,7 @@ jobs:
   # DejaVu fonts. Pinned by commit hash with the version in a comment, as every action is, so Dependabot moves it.
   e2e:
     name: Browser tests
-    uses: meddleware-hq/web-foundation/.github/workflows/browser-tests.yml@1592ba8e7f2c9a7a91f32931e57e829907c3e809 # a commit of meddleware-hq/web-foundation
+    uses: meddleware-hq/web-foundation/.github/workflows/browser-tests.yml@ef99adab7a12dee13b7e3c2e318752f121d62a4f # a commit of meddleware-hq/web-foundation
     with:
       label: "Run mocked e2e on five browsers (builds with `npm run build:e2e`; WCAG 2.2 AA and AAA, reflow, keyboard)"
 
