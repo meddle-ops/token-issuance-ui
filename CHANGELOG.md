@@ -3,6 +3,11 @@
 All notable changes to `@meddleware/token-issuance-ui` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+- Dependencies: an override gives postcss-html (stylelint's HTML/Vue syntax, development only) htmlparser2 ^12, so domutils is 4.1.2 and the high advisories of 2026-12-24 no longer fail the audit.
+- Dependencies: axios 1.23.0 (through start-server-and-test, development only) for the high advisories GHSA-6746-99mh-37fc and GHSA-26pv-57r2-4g6r.
+
 ## [0.0.62] - 2026-12-20
 
 ### Fixed
