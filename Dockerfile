@@ -4,16 +4,15 @@
 # this image is built.
 #
 #   docker build \
-#     --build-arg VITE_NETWORK=testnet \
 #     --build-arg VITE_FEE_TREASURY_TESTNET=0x... \
 #     --build-arg VITE_FEE_TREASURY_MAINNET=0x... \
 #     -t token-issuance-ui:<tag> .
 #
 # Build args (VITE_* are baked into the static bundle at build time):
-#   VITE_NETWORK                        — "testnet" | "mainnet"  (default: testnet)
 #   VITE_FEE_TREASURY_TESTNET           — platform treasury for testnet (REQUIRED — build fails without it)
 #   VITE_FEE_TREASURY_MAINNET           — treasury for mainnet (optional: mainnet stays closed without it)
 #   VITE_FEE_MIST                       — fee in MIST (optional, default 2000000000)
+#   VITE_PUBLISH_GAS_BUDGET             — gas budget of the publish transaction in MIST (optional, default 1500000000)
 #   VITE_WALRUS_RELAY_TESTNET           — Meddleware relay URL for testnet (optional)
 #   VITE_WALRUS_RELAY_MAINNET           — Meddleware relay URL for mainnet (optional)
 #   VITE_WALRUS_RPC_TESTNET             — gRPC fullnode for Walrus testnet (optional)
@@ -23,6 +22,8 @@
 #                                         PlatformConfig come from the published access_gate deployment)
 #   VITE_ACCESS_GATE_SOULBOUND_{NET}    — "true" if soulbound (optional)
 #   VITE_WALRUS_MAX_TIP_MIST            — max relay tip cap in MIST (optional)
+#   VITE_ICON_MAX_BYTES                 — largest icon file in bytes (optional, default 102400)
+#   VITE_ICON_ALLOWED_TYPES             — accepted icon MIME types, comma-separated (optional, default PNG, JPEG, WebP and SVG)
 #   VITE_PUBLIC_URL                     — canonical origin for OG/JSON-LD (optional)
 #
 # .env.production is gitignored — treasury addresses must be supplied via build args.
@@ -42,10 +43,10 @@ RUN npm ci
 
 COPY . .
 
-ARG VITE_NETWORK=testnet
 ARG VITE_FEE_TREASURY_TESTNET
 ARG VITE_FEE_TREASURY_MAINNET
 ARG VITE_FEE_MIST
+ARG VITE_PUBLISH_GAS_BUDGET
 ARG VITE_WALRUS_RELAY_TESTNET
 ARG VITE_WALRUS_RELAY_MAINNET
 ARG VITE_WALRUS_RPC_TESTNET
@@ -57,12 +58,14 @@ ARG VITE_ACCESS_GATE_SOULBOUND_TESTNET
 ARG VITE_ACCESS_GATE_ID_MAINNET
 ARG VITE_ACCESS_GATE_SOULBOUND_MAINNET
 ARG VITE_WALRUS_MAX_TIP_MIST
+ARG VITE_ICON_MAX_BYTES
+ARG VITE_ICON_ALLOWED_TYPES
 ARG VITE_PUBLIC_URL
 
-ENV VITE_NETWORK=${VITE_NETWORK} \
-    VITE_FEE_TREASURY_TESTNET=${VITE_FEE_TREASURY_TESTNET} \
+ENV VITE_FEE_TREASURY_TESTNET=${VITE_FEE_TREASURY_TESTNET} \
     VITE_FEE_TREASURY_MAINNET=${VITE_FEE_TREASURY_MAINNET} \
     VITE_FEE_MIST=${VITE_FEE_MIST} \
+    VITE_PUBLISH_GAS_BUDGET=${VITE_PUBLISH_GAS_BUDGET} \
     VITE_WALRUS_RELAY_TESTNET=${VITE_WALRUS_RELAY_TESTNET} \
     VITE_WALRUS_RELAY_MAINNET=${VITE_WALRUS_RELAY_MAINNET} \
     VITE_WALRUS_RPC_TESTNET=${VITE_WALRUS_RPC_TESTNET} \
@@ -74,6 +77,8 @@ ENV VITE_NETWORK=${VITE_NETWORK} \
     VITE_ACCESS_GATE_ID_MAINNET=${VITE_ACCESS_GATE_ID_MAINNET} \
     VITE_ACCESS_GATE_SOULBOUND_MAINNET=${VITE_ACCESS_GATE_SOULBOUND_MAINNET} \
     VITE_WALRUS_MAX_TIP_MIST=${VITE_WALRUS_MAX_TIP_MIST} \
+    VITE_ICON_MAX_BYTES=${VITE_ICON_MAX_BYTES} \
+    VITE_ICON_ALLOWED_TYPES=${VITE_ICON_ALLOWED_TYPES} \
     VITE_PUBLIC_URL=${VITE_PUBLIC_URL}
 
 # No VITE_E2E build arg exists, and vite.config.ts refuses VITE_E2E=1 outside `--mode e2e` (so a

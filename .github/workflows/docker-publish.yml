@@ -93,7 +93,6 @@ jobs:
           # runs `npm run check:bundle`.
           # The build-time configuration baked into the public bundle (public values only; documented in .env.example and checked against the Dockerfile by tests/env-example.test.ts).
           build-args: |
-            VITE_NETWORK=${{ vars.VITE_NETWORK || 'testnet' }}
             VITE_FEE_TREASURY_TESTNET=${{ vars.VITE_FEE_TREASURY_TESTNET }}
             VITE_FEE_TREASURY_MAINNET=${{ vars.VITE_FEE_TREASURY_MAINNET }}
             VITE_FEE_MIST=${{ vars.VITE_FEE_MIST }}
@@ -155,7 +154,6 @@ jobs:
           # runs `npm run check:bundle`.
           # The same arguments as the amd64 build (public values only), so both architectures carry the same bundle.
           build-args: |
-            VITE_NETWORK=${{ vars.VITE_NETWORK || 'testnet' }}
             VITE_FEE_TREASURY_TESTNET=${{ vars.VITE_FEE_TREASURY_TESTNET }}
             VITE_FEE_TREASURY_MAINNET=${{ vars.VITE_FEE_TREASURY_MAINNET }}
             VITE_FEE_MIST=${{ vars.VITE_FEE_MIST }}

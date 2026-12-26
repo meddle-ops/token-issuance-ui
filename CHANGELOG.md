@@ -3,6 +3,20 @@
 All notable changes to `@meddleware/token-issuance-ui` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- The image takes the three documented settings it ignored: `VITE_PUBLISH_GAS_BUDGET`, `VITE_ICON_MAX_BYTES` and `VITE_ICON_ALLOWED_TYPES` are Dockerfile build arguments. Without them an image build kept the defaults and said nothing.
+
+### Removed
+
+- The build argument `VITE_NETWORK`: nothing in this app read it. The visitor chooses the network in the page.
+
+### Added
+
+- `tests/env-example.test.ts`: every `VITE_*` setting the code reads is in `.env.example` and can be given to an image build, and the Dockerfile offers none that nothing reads.
+
 ## [0.0.63] - 2026-12-25
 
 - Dependencies: @meddleware/walrus-storage-client ^0.0.43 and @meddleware/walrus-storage-kit ^0.1.50 (the current releases; no API change).
